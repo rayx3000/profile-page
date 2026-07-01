@@ -14,10 +14,8 @@ function toggleVisibilityOnClick(button, container) {
         return;
     }
     
-    // Set initial state - use display instead of visibility for better performance
     container.style.display = "none";
     
-    // Track if container is currently shown
     let isVisible = false;
     
     button.addEventListener("click", (e) => {
@@ -26,10 +24,6 @@ function toggleVisibilityOnClick(button, container) {
         container.style.display = isVisible ? "block" : "none";
     });
 
-    // Remove conflicting mouseover/mouseout events that interfere with click toggle
-    // If you want hover behavior, implement it separately or use CSS :hover instead
-    
-    // Close when clicking outside
     document.addEventListener("click", (e) => {
         if (!container.contains(e.target) && !button.contains(e.target)) {
             isVisible = false;

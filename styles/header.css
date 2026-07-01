@@ -13,11 +13,10 @@ header {
     gap: 7.5px;
 }
 
-.profile-pic {
-    width: 25px;
-    height: 25px;
-    border-radius: 12.5px;
-    background-color: #888888;
+.profile-pic img{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
     cursor: pointer;
 }
 
@@ -43,11 +42,11 @@ header {
     color: rgb(225, 164, 98);
 }
 
-.profile-pic:hover {
+.profile-pic img:hover {
     opacity: 0.85;
 }
 
-.profile-pic:active {
+.profile-pic img:active {
     opacity: 0.75;
 }
 

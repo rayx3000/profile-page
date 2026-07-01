@@ -7,9 +7,13 @@ notificationData.forEach(n => {
     notification += `
         <div class="notification">
             <div class="icon-container">
-                ${n.notificationType === "user-account" ? '<div class="notification-profile-icon"></div>' : `<div class="notification-icon">
-                            <span class="material-symbols-outlined">${n.notificationType}</span>
-                        </div>`}
+                ${n.notificationType === "user-account" ? 
+                    `<div class="notification-profile-icon">
+                        <img src="../assets/${n.userIcon}">
+                    </div>` : 
+                    `<div class="notification-icon">
+                        <span class="material-symbols-outlined">${n.notificationType}</span>
+                    </div>`}
             </div>
             <div class="notification-label">
                 <span id="notification-name">${n.notificationName}</span>
