@@ -96,6 +96,7 @@ main{
     display: flex;
     flex-direction: column;
     padding: 12px 20px;
+    cursor: pointer;
 }
 
 .profile-personal-details span{
@@ -103,7 +104,16 @@ main{
     align-items: center;
     gap: 5px;
     font-weight: 600;
-    padding: 3px 5px;
+    padding: 5px 8px;
+    border-radius: 10px;
+}
+
+.profile-personal-details span:hover{
+    background: #f0b256;
+}
+
+.profile-personal-details span:active{
+    opacity: 0.88;
 }
 
 .media-type{
@@ -131,4 +141,31 @@ main{
 .media-type-label:active{
     transform: scale(0.975);
     opacity: 0.88;
+}
+
+.media-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;      
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 20px 20px 20px;
+}
+
+.img-highlights {
+    flex: 1 1 calc(33.33% - 3px); 
+    width: 188px;
+    height: 188px;
+    object-fit: cover;
+    border-radius: 2px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.img-highlights:hover{
+    opacity: 0.85;
+}
+
+.img-highlights:active{
+    opacity: 0.75;
 }
