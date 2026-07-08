@@ -1,7 +1,134 @@
 main{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 60vh;
+    margin-left: -20px;
 }
 
+.profile-header{
+    width: 100vw;
+    background-color: gray;
+    height: 395px;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.profile{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 50vw;
+}
+
+.profile-label{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.profile-icon-container img{
+    width: 135px;
+    border-radius: 50%;
+}
+
+.profile-options{
+    display: flex;
+    gap: 8px;
+}
+
+.profile-options button{
+    background: #f06b05; 
+    border: none;
+    padding: 8px 12.5px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-options button:hover{
+    background: #e3731e;
+    transform: scale(1.02);
+}
+
+.profile-options button:active{
+    background: #db8340;
+    transform: scale(0.975);
+}
+
+.profile-main{
+    display: flex;
+    padding: 2.75%;
+}
+
+.profile-left{
+    width: 45vw;
+}
+
+.profile-right{
+    width: 55vw;
+}
+
+.profile-left > div{
+    background: #fbb03f;
+    background: radial-gradient(circle, rgba(251, 176, 63, 1) 0%, rgba(252, 125, 70, 1) 100%);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-status-container{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: space-evenly;
+    padding: 5px;
+}
+
+.profile-status{
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+}
+
+.profile-personal-details{
+    display: flex;
+    flex-direction: column;
+    padding: 12px 20px;
+}
+
+.profile-personal-details span{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    padding: 3px 5px;
+}
+
+.media-type{
+    display: flex;
+    gap: 5px;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 7.5px;
+}
+
+.media-type-label{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.media-type-label:hover{
+    cursor: pointer;
+    background: #f0b256;
+}
+
+.media-type-label:active{
+    transform: scale(0.975);
+    opacity: 0.88;
+}
