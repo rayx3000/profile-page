@@ -2,7 +2,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 88%;
+    gap: 25%;
     padding: 10px;
     width: 100%;
     position: relative;
@@ -22,6 +22,47 @@ header {
 
 .nav-left {
     position: relative;
+}
+
+.input-container {
+    display: flex;
+    gap: 0; 
+}
+
+.input-box{
+    display: flex;
+}
+
+.input-box input {
+    background-color: rgb(255, 191, 87);
+    border: none;
+    font-size: 1em;
+    padding: 10px;
+    width: 35vw;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.send {
+    background-color: rgb(255, 191, 87);
+    padding: 5px 10px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.input-box input:focus{
+    outline: none;
+}
+
+.send:hover{
+    opacity: 0.85;
+    color: rgb(246, 129, 5);
+    cursor: pointer;
+}
+
+.send:active{
+    opacity: 0.75;
+    color: rgb(225, 164, 98);
 }
 
 .nav-right {
