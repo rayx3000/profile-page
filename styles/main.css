@@ -1,6 +1,6 @@
 main{
     box-sizing: border-box;
-    margin-left: -10px;
+    margin-left: -23px;
 }
 
 .profile-header{
@@ -62,6 +62,8 @@ main{
 .profile-main{
     display: flex;
     padding: 2.75%;
+    justify-content: space-between;
+    gap: 10vw;
 }
 
 .profile-left{
@@ -69,8 +71,10 @@ main{
 }
 
 .profile-right{
-    width: 55vw;
+    width: 50vw;
 }
+
+/*PROFILE LEFT*/
 
 .profile-left > div{
     background: #fbb03f;
@@ -170,3 +174,97 @@ main{
 .img-highlights:active{
     opacity: 0.75;
 }
+
+/*PROFILE RIGHT*/
+
+.profile-right > div{
+    margin-bottom: 20px;
+}
+
+.feature-story-container{
+    display: flex;
+    gap: 8px;
+}
+
+.featured img{
+    width: 100px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.create-post-tab{
+    background: #fbb03f;
+    background: radial-gradient(circle, rgba(251, 176, 63, 1) 0%, rgba(252, 125, 70, 1) 100%);
+    border-radius: 20px;
+    padding: 5px;
+}
+
+.post-label{
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+    gap: 15px;
+    padding: 2.75px;
+    height: 50px;
+}
+
+.profile-post-caption{
+    background: rgb(255, 197, 111);
+    background: radial-gradient(circle, rgb(255, 197, 111) 0%, rgb(255, 147, 101) 100%);
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.profile-post-caption:hover{
+    background: radial-gradient(circle, rgb(255, 205, 129) 0%, rgb(230, 112, 62) 100%);
+}
+
+.profile-post-caption:active{
+    opacity: 0.85;
+}
+
+.profile-post-icon img{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.profile-post-icon img:hover{
+    opacity: 0.85;
+}
+
+.profile-post-icon img:active{
+    opacity: 0.75;
+}
+
+.post-types{
+    display: flex;
+    gap: 8px;
+    justify-content: space-evenly;
+    padding: 3.5px;
+}
+
+.post-types div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.post-types div:hover{
+    cursor: pointer;
+    background: #f0b256;
+}
+
+.post-types div:active{
+    transform: scale(0.975);
+    opacity: 0.88;
+}
+
+
