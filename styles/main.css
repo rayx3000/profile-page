@@ -181,16 +181,72 @@ main{
     margin-bottom: 20px;
 }
 
+.collection-featured{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 .feature-story-container{
     display: flex;
     gap: 8px;
 }
 
-.featured img{
-    width: 100px;
-    height: 135px;
-    object-fit: cover;
+.featured{
+    position: relative;
+}
+
+#collection-name{
+    position: absolute;
+    z-index: 10;
+    bottom: 5px;
+    left: 25px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.featured img, .add-featured{
+    width: 112px;
+    height: 145px;
     border-radius: 12px;
+    transition: 0.2s cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
+.featured img:hover{
+    opacity: 0.88;
+    cursor: pointer;
+}
+
+.featured img:active{
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.add-featured{
+    background: #ff4242;
+    background: linear-gradient(335deg, rgba(255, 66, 66, 1) 0%, rgba(29, 55, 253, 1) 50%, rgba(252, 212, 69, 1) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.add-featured:hover{
+    background: #ff5757;
+    background: linear-gradient(335deg, rgba(255, 87, 87, 1) 0%, rgba(49, 70, 232, 1) 50%, rgba(255, 214, 66, 1) 100%);
+}
+
+.add-featured:active{
+    background: #ff4242;
+    background: linear-gradient(335deg, rgba(255, 66, 66, 1) 0%, rgba(29, 55, 253, 1) 50%, rgba(252, 212, 69, 1) 100%);
+    transform: scale(1.05);
+}
+
+.featured img{
+    object-fit: cover;
 }
 
 .create-post-tab{
