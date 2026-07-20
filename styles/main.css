@@ -1,6 +1,7 @@
 main{
     box-sizing: border-box;
     margin-left: -23px;
+    z-index: 0;
 }
 
 .profile-header{
@@ -35,6 +36,7 @@ main{
 .profile-options{
     display: flex;
     gap: 8px;
+    position: relative;
 }
 
 .profile-options button{
@@ -58,6 +60,34 @@ main{
 .profile-options button:active{
     background: #db8340;
     transform: scale(0.975);
+}
+
+.more-options{
+    position: absolute;
+    background: #fbb03f;
+    background: radial-gradient(circle, rgba(251, 176, 63, 1) 0%, rgba(252, 125, 70, 1) 100%);
+    top: 50px;
+    left: 8.85vw;
+    border-radius: 20px;
+    padding: 7.5px;
+}
+
+.more-options div{
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 5.5px;
+    width: 200px;
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+.more-options div:hover{
+    background: #f0b256;
+}
+
+.more-options div:active{
+    background: #ffc875;
 }
 
 .profile-main{
