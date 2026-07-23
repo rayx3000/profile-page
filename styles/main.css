@@ -430,3 +430,117 @@ main{
 .post-content{
     font-size: 1.15rem;
 }
+
+dialog{
+    width: 450px;
+    background: #f06b05;    
+    background: linear-gradient(90deg, rgba(240, 107, 5, 1) 0%, rgba(255, 156, 80, 0.95) 50%, rgba(240, 107, 5, 1) 100%);
+    border: none;
+    border-radius: 28px;
+}
+
+#close-dialog{
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: rgb(188, 0, 0);
+}
+
+#close-dialog:hover{
+    color: rgb(150, 31, 31);
+    cursor: pointer;
+}
+
+#close-dialog:active{
+    opacity: 0.82;
+    transform: scale(0.92);
+}
+
+.add-post-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+dialog img{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+.profile-audience{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.create-post-box{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.create-post-audience-tag{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin-top: -22px;
+}
+
+.post-type-audience{
+    margin-top: -18px;
+}
+
+.post-type-audience select{
+    background: rgb(255, 197, 111);
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.post-type-audience select option{
+    padding: 10px;
+    background-color: rgb(255, 197, 111);
+    color: #333333;
+    cursor: pointer;
+}
+
+dialog textarea{
+    resize: none;
+    width: 425px;
+    height: 148px;
+    background: rgb(255, 197, 111);
+    background: radial-gradient(circle, rgb(255, 197, 111) 0%, rgb(255, 147, 101) 100%);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+}
+
+dialog textarea:focus{
+    outline: 2px solid #9d6e00;
+}
+
+.button-container button{
+    background: #f06b05; 
+    border: none;
+    padding: 10px 12.5px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.button-container button:hover{
+    background: #e3731e;
+    transform: scale(1.02);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.button-container button:active{
+    background: #db8340;
+    transform: scale(0.975);
+}
