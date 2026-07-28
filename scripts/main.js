@@ -1,4 +1,5 @@
 import { toggleVisibilityOnClick } from "./toggle.js";
+import { postData } from "../data/post-content.js";
 
 const moreButton = document.getElementById("more-button");
 const moreOptions = document.querySelector(".more-options");
@@ -12,3 +13,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
 postBar.addEventListener("click", () => postDialog.showModal());
 closeDialog.addEventListener("click", () => postDialog.close());
+
+let postContent = "";
+
+postData.map((post) => {
+
+postContent += `<div class="post">
+                <div class="post-header">
+                    <div class="post-owner">
+                        <img src="assets/profile.png" id="owner-profile-pic">
+                        <div class="owner-details">
+                            <span id="post-owner-name">Sofia Trixie</span>
+                            <span id="time">${post.time}</span>
+                            <span id="audience">
+                                <span>${post.audience_logo}</span><span>${post.audience}</span>
+                            </span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined" id="post-options">more_vert</span>
+                </div>
+                <div class="post-content">
+                    ${post.content}
+                </div>
+                <div class="post-interactions">
+                    <div id="react">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span>${post.likes}</span>
+                    </div>
+                    <div id="comment">
+                        <span class="material-symbols-outlined">comment</span>
+                        <span>${post.comments}</span>
+                    </div>
+                    <div id="share">
+                        <span class="material-symbols-outlined">forward</span>
+                        <span>${post.shares}</span>
+                    </div>
+                </div>
+            </div>`;
+
+});
+
+document.querySelector(".post-container").innerHTML = postContent;

@@ -393,9 +393,19 @@ main{
     gap: 10.5px;
 }
 
-.post-owner span{
+.post-owner #post-owner-name{
     font-weight: bold;
     font-size: 1.05rem;
+}
+
+.owner-details{
+    display: flex;
+    flex-direction: column;
+}
+
+.owner-details span:not(:first-child){
+    color: #888;
+    font-size: 0.9rem;
 }
 
 .post-interactions{
@@ -532,6 +542,7 @@ dialog textarea:focus{
     padding: 10px 12.5px;
     border-radius: 8px;
     font-weight: 600;
+    cursor: pointer;
 }
 
 .button-container button:hover{
