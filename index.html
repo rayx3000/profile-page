@@ -208,44 +208,40 @@
                                 <div>
                                     <h3>New Post</h3>
                                 </div>
-                                <div class="create-post-box">
-                                    <div class="profile-audience">
-                                        <div>
-                                            <img src="assets/profile.png">
-                                        </div>
-                                        <div class="create-post-audience-tag">
-                                            <h4>Sofia Trixie</h4>
-                                            <div class="post-type-audience">
-                                                <select id="audience">
-                                                    <option value="public"><span>🌏</span><span>Public</span></option>
-                                                    <option value="Friends"><span>🫂</span><span>Friends</span></option>
-                                                    <option value="custom"><span>⚙️</span><span>Custom</span></option>
-                                                    <option value="only-me"><span>🔒</span><span>Only Me</span></option>
-                                                </select>
-                                                <select id="is-ai-generated">
-                                                    <option value="" disabled selected hidden>Is AI generated?</option>
-                                                    <option value="yes">Yes</option>
-                                                    <option value="partial">Partial</option>
-                                                    <option value="none">None</option>
-                                                </select>
+                                <form>
+                                    <div class="create-post-box">
+                                        <div class="profile-audience">
+                                            <div>
+                                                <img src="assets/profile.png">
+                                            </div>
+                                            <div class="create-post-audience-tag">
+                                                <h4>Sofia Trixie</h4>
+                                                <div class="post-type-audience">
+                                                    <select id="audience">
+                                                        <option value="public"><span>🌏</span><span>Public</span></option>
+                                                        <option value="Friends"><span>🫂</span><span>Friends</span></option>
+                                                        <option value="custom"><span>⚙️</span><span>Custom</span></option>
+                                                        <option value="only-me"><span>🔒</span><span>Only Me</span></option>
+                                                    </select>
+                                                </div>
                                             </div>
                                         </div>
+                                        <div class="textbox-container">
+                                            <textarea placeholder="What is in your mind?"></textarea>
+                                        </div>
+                                        <div class="attach">
+                                            <span class="material-symbols-outlined" style="color: rgb(11, 165, 11);">add_photo_alternate</span>
+                                            <span class="material-symbols-outlined" style="color: rgb(197, 20, 20);">add_a_photo</span>
+                                            <span class="material-symbols-outlined" style="color: rgb(231, 235, 8);">loyalty</span>
+                                            <span class="material-symbols-outlined" style="color: rgb(100, 27, 227);">add_location</span>
+                                            <span class="material-symbols-outlined" style="color: rgb(19, 186, 211);">gif_box</span>
+                                            <span class="material-symbols-outlined" style="color: rgb(128, 96, 10);">attach_file</span>
+                                        </div>
                                     </div>
-                                    <div class="textbox-container">
-                                        <textarea placeholder="What is in your mind?"></textarea>
+                                    <div class="button-container">
+                                        <button type"submit" class="post">Post</button>
                                     </div>
-                                    <div class="attach">
-                                        <span class="material-symbols-outlined">add_photo_alternate</span>
-                                        <span class="material-symbols-outlined">add_a_photo</span>
-                                        <span class="material-symbols-outlined">loyalty</span>
-                                        <span class="material-symbols-outlined">add_location</span>
-                                        <span class="material-symbols-outlined">gif_box</span>
-                                        <span class="material-symbols-outlined">attach_file</span>
-                                    </div>
-                                </div>
-                                <div class="button-container">
-                                    <button id="post">Post</button>
-                                </div>
+                                </form>
                             </div>
                         </dialog>
                     </div>

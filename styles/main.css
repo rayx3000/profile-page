@@ -441,12 +441,20 @@ main{
     font-size: 1.15rem;
 }
 
+/*Post Box*/
+
 dialog{
     width: 450px;
     background: #f06b05;    
     background: linear-gradient(90deg, rgba(240, 107, 5, 1) 0%, rgba(255, 156, 80, 0.95) 50%, rgba(240, 107, 5, 1) 100%);
     border: none;
     border-radius: 28px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 #close-dialog{
@@ -490,6 +498,7 @@ dialog img{
 .create-post-box{
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
 }
 
@@ -534,6 +543,25 @@ dialog textarea{
 
 dialog textarea:focus{
     outline: 2px solid #9d6e00;
+}
+
+.attach{
+    display: flex;
+    gap: 5px;
+}
+
+.attach span:hover{
+    opacity: 0.88;
+    cursor: pointer;
+}
+
+.attach span:active{
+    opacity: 0.78;
+    transform: scale(0.92);
+}
+
+.button-container{
+    align-self: center;
 }
 
 .button-container button{
