@@ -19,7 +19,17 @@ let postContent = "";
 postData.map((post) => {
 
 postContent += `<div class="post">
-                <div class="post-header">
+                    <div class="post-header">
+                        <div class="post-options">
+                            <button class="archive-post-btn">
+                                <span class="material-symbols-outlined">delete</span>
+                                <span>Delete</span>
+                            </button>
+                            <button class="edit-post-btn">
+                                <span class="material-symbols-outlined">edit</span>
+                                <span>Edit</span>
+                            </button>
+                        </div>
                     <div class="post-owner">
                         <img src="assets/profile.png" id="owner-profile-pic">
                         <div class="owner-details">
@@ -30,7 +40,7 @@ postContent += `<div class="post">
                             </span>
                         </div>
                     </div>
-                    <span class="material-symbols-outlined" id="post-options">more_vert</span>
+                    <button class="post-options-btn"><span class="material-symbols-outlined">more_vert</span></button>
                 </div>
                 <div class="post-content">
                     ${post.content}

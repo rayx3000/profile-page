@@ -365,10 +365,37 @@ main{
     border-radius: 12px;
 }
 
+.post-options{
+    background: #fbb03f;
+    background: radial-gradient(circle, rgba(251, 176, 63, 1) 0%, rgba(252, 125, 70, 1) 100%);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    right: 5px;
+    top: 38px;
+    border-radius: 5%;
+}
+
+.post-options > button{
+    background-color: transparent;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    padding: 5px;
+}
+
+.post-options-btn{
+    background-color: transparent;
+    border: none;
+}
+
 .post-header{
     display: flex;
     justify-content: space-between;
     padding-bottom: 3px;
+    position: relative;
 }
 
 #post-options:hover{
