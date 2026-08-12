@@ -37,14 +37,8 @@ postButton.addEventListener("click", (e) => {
     const audienceValue = audience?.value; 
     const audienceText = audience?.options[audience.selectedIndex]?.text; 
 
-    //console.log("Selected Value:", audienceValue);
-    //console.log("Selected Text:", audienceText);
-    //console.log("Post Text:", postText?.value);
-    //console.log(postText.value);
-
     currentPost.unshift(new Post(crypto.randomUUID(), postText.value, "1min", audienceValue));
-    console.log(currentPost);
-
+    
     currentPost.forEach((post) => {
         const postElement = post.createPostElement();
         postContainer.appendChild(postElement);

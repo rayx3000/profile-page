@@ -26,6 +26,16 @@ export default class Post{
         }
     }
 
+    toTitleCase(str) {
+        return str
+            .replace(/([a-z])([A-Z])/g, '$1 $2')
+            .replace(/[-_]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+            .join(' ');
+    }
+
     createPostElement(){
         const tempDiv = document.createElement('div');
 
@@ -47,7 +57,7 @@ export default class Post{
                             <span id="post-owner-name">Sofia Trixie</span>
                             <span id="time">${this.time}</span>
                             <span id="audience">
-                                <span>${this.generateAudienceLogo()}</span><span>${this.audience}</span>
+                                <span>${this.generateAudienceLogo()}</span><span>${this.toTitleCase(this.audience)}</span>
                             </span>
                         </div>
                     </div>
