@@ -1,4 +1,5 @@
 import { toggleVisibilityOnClick } from "../scripts/toggle.js";
+import { deletePost } from "../data/post-content.js";
 
 export default class Post{
     constructor(id, content, time, audience){
@@ -91,11 +92,9 @@ export default class Post{
 
         const deleteBtn = taskElement.querySelector('.delete-post-btn');
         deleteBtn.addEventListener('click', () => {
-            taskElement.remove();
+            deletePost(this.id);
 
-            if (typeof this.onDelete === 'function') {
-                this.onDelete(this.id);
-            }
+            taskElement.remove();
         });
 
         return taskElement;

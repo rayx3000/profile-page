@@ -1,12 +1,12 @@
 import { toggleVisibilityOnClick } from "./toggle.js";
-import { currentPost } from "../data/post-content.js";
+import { currentPost, loadPosts, savePosts } from "../data/post-content.js";
 import Post from "./post.js";
 
 const moreButton = document.getElementById("more-button");
 const moreOptions = document.querySelector(".more-options");
 const postBar = document.getElementById("post-bar");
 const postDialog = document.querySelector(".post-dialog");
-const closeDialog = document.getElementById("close-dialog")
+const closeDialog = document.getElementById("close-dialog");
 const postContainer = document.querySelector(".post-container");
 
 const postButton = document.getElementById("post");
@@ -17,10 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleVisibilityOnClick(moreButton, moreOptions);
 });
 
-postBar?.addEventListener("click", () => postDialog.showModal());
-closeDialog?.addEventListener("click", () => postDialog.close());
+postBar?.addEventListener("click", () => postDialog?.showModal());
+closeDialog?.addEventListener("click", () => postDialog?.close());
 
-function renderPost(){
+function renderPost() {
+    if (!postContainer) return;
     postContainer.innerHTML = ""; 
 
     currentPost.forEach((post) => {
@@ -29,23 +30,24 @@ function renderPost(){
     });
 }
 
+loadPosts();
 renderPost();
 
-postButton.addEventListener("click", (e) => {
+postButton?.addEventListener("click", (e) => {
     e.preventDefault(); 
 
-    const audienceValue = audience?.value; 
-    const audienceText = audience?.options[audience.selectedIndex]?.text; 
+    if (!postText?.value.trim()) return; 
 
-    currentPost.unshift(new Post(crypto.randomUUID(), postText.value, "1min", audienceValue));
-    
-    currentPost.forEach((post) => {
-        const postElement = post.createPostElement();
-        postContainer.appendChild(postElement);
-    });
+    const audienceValue = audience?.value || "Public"; 
+
+    currentPost.unshift(
+        new Post(`post-${crypto.randomUUID()}`, postText.value, "Just now", audienceValue)
+    );
+
+    savePosts();
 
     renderPost();
 
     postDialog?.close();
     if (postText) postText.value = "";
-})
+});
