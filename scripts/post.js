@@ -39,7 +39,7 @@ export default class Post{
     createPostElement(){
         const tempDiv = document.createElement('div');
 
-        tempDiv.innerHTML = `<div class="post">
+        tempDiv.innerHTML = `<div class="post" id="${this.id}">
                     <div class="post-header">
                         <div class="post-options">
                             <button class="delete-post-btn">
@@ -90,7 +90,13 @@ export default class Post{
         toggleVisibilityOnClick(postOptionBtn, postOptions);
 
         const deleteBtn = taskElement.querySelector('.delete-post-btn');
-        deleteBtn.addEventListener('click', () => console.log(`Deleted post: ${this.id}`));
+        deleteBtn.addEventListener('click', () => {
+            taskElement.remove();
+
+            if (typeof this.onDelete === 'function') {
+                this.onDelete(this.id);
+            }
+        });
 
         return taskElement;
     }
