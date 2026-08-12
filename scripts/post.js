@@ -1,29 +1,87 @@
+import { toggleVisibilityOnClick } from "../scripts/toggle.js";
+
 export default class Post{
     constructor(id, content, time, audience){
         this.id = id;
         this.content = content
         this.time = time;
         this.audience = audience;
+        this.likes = 0;
+        this.comments = 0;
+        this.shares = 0;
     }
 
-    likes = 0;
-    comments = 0;
-    shares = 0;
-
-    generateAudienceLogo(audience){
-        switch(audience){
+    generateAudienceLogo(audience = this.audience) {
+        switch (audience) {
             case "public":
                 return "🌏";
-                break;
             case "friends":
                 return "🫂";
-                break;
             case "custom":
                 return "⚙️";
-                break;
             case "only-me":
                 return "🔒";
-                break;
+            default:
+                return "🌐";
         }
+    }
+
+    createPostElement(){
+        const tempDiv = document.createElement('div');
+
+        tempDiv.innerHTML = `<div class="post">
+                    <div class="post-header">
+                        <div class="post-options">
+                            <button class="delete-post-btn">
+                                <span class="material-symbols-outlined">delete</span>
+                                <span>Delete</span>
+                            </button>
+                            <button class="edit-post-btn">
+                                <span class="material-symbols-outlined">edit</span>
+                                <span>Edit</span>
+                            </button>
+                        </div>
+                    <div class="post-owner">
+                        <img src="assets/profile.png" id="owner-profile-pic">
+                        <div class="owner-details">
+                            <span id="post-owner-name">Sofia Trixie</span>
+                            <span id="time">${this.time}</span>
+                            <span id="audience">
+                                <span>${this.generateAudienceLogo()}</span><span>${this.audience}</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="post-options-btn"><span class="material-symbols-outlined">more_vert</span></button>
+                </div>
+                <div class="post-content">
+                    ${this.content}
+                </div>
+                <div class="post-interactions">
+                    <div id="react">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span>${this.likes}</span>
+                    </div>
+                    <div id="comment">
+                        <span class="material-symbols-outlined">comment</span>
+                        <span>${this.comments}</span>
+                    </div>
+                    <div id="share">
+                        <span class="material-symbols-outlined">forward</span>
+                        <span>${this.shares}</span>
+                    </div>
+                </div>
+            </div>`
+
+        const taskElement = tempDiv.firstElementChild;
+
+        const postOptionBtn = taskElement.querySelector('.post-options-btn');
+        const postOptions = taskElement.querySelector(".post-options")
+        
+        toggleVisibilityOnClick(postOptionBtn, postOptions);
+
+        const deleteBtn = taskElement.querySelector('.delete-post-btn');
+        deleteBtn.addEventListener('click', () => console.log(`Deleted post: ${this.id}`));
+
+        return taskElement;
     }
 }

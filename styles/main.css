@@ -373,7 +373,8 @@ main{
     flex-direction: column;
     right: 5px;
     top: 38px;
-    border-radius: 5%;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .post-options > button{
@@ -386,9 +387,30 @@ main{
     padding: 5px;
 }
 
+.post-options > button:hover{
+    background: #5c5c5c;
+    color: #fbb03f;
+    cursor: pointer;
+    width: 100%;
+}
+
+.post-options > button:active{
+    background: #808080;
+}
+
 .post-options-btn{
     background-color: transparent;
     border: none;
+}
+
+.post-options-btn:hover{
+    color: #5c5c5c;
+    cursor: pointer;
+}
+
+.post-options-btn:active{
+    color: #808080;
+    transform: scale(0.92);
 }
 
 .post-header{

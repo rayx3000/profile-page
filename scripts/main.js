@@ -1,66 +1,57 @@
 import { toggleVisibilityOnClick } from "./toggle.js";
-import { postData } from "../data/post-content.js";
+import { currentPost } from "../data/post-content.js";
+import Post from "./post.js";
 
 const moreButton = document.getElementById("more-button");
 const moreOptions = document.querySelector(".more-options");
 const postBar = document.getElementById("post-bar");
 const postDialog = document.querySelector(".post-dialog");
 const closeDialog = document.getElementById("close-dialog")
+const postContainer = document.querySelector(".post-container");
+
+const postButton = document.getElementById("post");
+const audience = document.getElementById("audience");
+const postText = document.getElementById("post-text");
 
 document.addEventListener("DOMContentLoaded", () => {
     toggleVisibilityOnClick(moreButton, moreOptions);
 });
 
-postBar.addEventListener("click", () => postDialog.showModal());
-closeDialog.addEventListener("click", () => postDialog.close());
+postBar?.addEventListener("click", () => postDialog.showModal());
+closeDialog?.addEventListener("click", () => postDialog.close());
 
-let postContent = "";
+function renderPost(){
+    postContainer.innerHTML = ""; 
 
-postData.map((post) => {
+    currentPost.forEach((post) => {
+        const postElement = post.createPostElement();
+        postContainer.appendChild(postElement);
+    });
+}
 
-postContent += `<div class="post">
-                    <div class="post-header">
-                        <div class="post-options">
-                            <button class="archive-post-btn">
-                                <span class="material-symbols-outlined">delete</span>
-                                <span>Delete</span>
-                            </button>
-                            <button class="edit-post-btn">
-                                <span class="material-symbols-outlined">edit</span>
-                                <span>Edit</span>
-                            </button>
-                        </div>
-                    <div class="post-owner">
-                        <img src="assets/profile.png" id="owner-profile-pic">
-                        <div class="owner-details">
-                            <span id="post-owner-name">Sofia Trixie</span>
-                            <span id="time">${post.time}</span>
-                            <span id="audience">
-                                <span>${post.audience_logo}</span><span>${post.audience}</span>
-                            </span>
-                        </div>
-                    </div>
-                    <button class="post-options-btn"><span class="material-symbols-outlined">more_vert</span></button>
-                </div>
-                <div class="post-content">
-                    ${post.content}
-                </div>
-                <div class="post-interactions">
-                    <div id="react">
-                        <span class="material-symbols-outlined">favorite</span>
-                        <span>${post.likes}</span>
-                    </div>
-                    <div id="comment">
-                        <span class="material-symbols-outlined">comment</span>
-                        <span>${post.comments}</span>
-                    </div>
-                    <div id="share">
-                        <span class="material-symbols-outlined">forward</span>
-                        <span>${post.shares}</span>
-                    </div>
-                </div>
-            </div>`;
+renderPost();
 
-});
+postButton.addEventListener("click", (e) => {
+    e.preventDefault(); 
 
-document.querySelector(".post-container").innerHTML = postContent;
+    const audienceValue = audience?.value; 
+    const audienceText = audience?.options[audience.selectedIndex]?.text; 
+
+    //console.log("Selected Value:", audienceValue);
+    //console.log("Selected Text:", audienceText);
+    //console.log("Post Text:", postText?.value);
+    //console.log(postText.value);
+
+    currentPost.unshift(new Post(crypto.randomUUID(), postText.value, "1min", audienceValue));
+    console.log(currentPost);
+
+    currentPost.forEach((post) => {
+        const postElement = post.createPostElement();
+        postContainer.appendChild(postElement);
+    });
+
+    renderPost();
+
+    postDialog?.close();
+    if (postText) postText.value = "";
+})
