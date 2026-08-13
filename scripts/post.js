@@ -1,5 +1,6 @@
 import { toggleVisibilityOnClick } from "../scripts/toggle.js";
 import { deletePost } from "../data/post-content.js";
+import { formatTimeAgo } from "./formatTimeAgo.js";
 
 export default class Post{
     constructor(id, content, time, audience){
@@ -39,6 +40,7 @@ export default class Post{
 
     createPostElement(){
         const tempDiv = document.createElement('div');
+        const timeDisplay = formatTimeAgo(this.time);
 
         tempDiv.innerHTML = `<div class="post" id="${this.id}">
                     <div class="post-header">
@@ -56,7 +58,7 @@ export default class Post{
                         <img src="assets/profile.png" id="owner-profile-pic">
                         <div class="owner-details">
                             <span id="post-owner-name">Sofia Trixie</span>
-                            <span id="time">${this.time}</span>
+                            <span id="time">${timeDisplay}</span>
                             <span id="audience">
                                 <span>${this.generateAudienceLogo()}</span><span>${this.toTitleCase(this.audience)}</span>
                             </span>
@@ -93,7 +95,6 @@ export default class Post{
         const deleteBtn = taskElement.querySelector('.delete-post-btn');
         deleteBtn.addEventListener('click', () => {
             deletePost(this.id);
-
             taskElement.remove();
         });
 

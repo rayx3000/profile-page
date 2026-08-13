@@ -33,6 +33,10 @@ function renderPost() {
 loadPosts();
 renderPost();
 
+setInterval(() => {
+    renderPost();
+}, 10000);
+
 postButton?.addEventListener("click", (e) => {
     e.preventDefault(); 
 
@@ -40,14 +44,18 @@ postButton?.addEventListener("click", (e) => {
 
     const audienceValue = audience?.value || "Public"; 
 
+    const now = new Date().toISOString();
+
     currentPost.unshift(
-        new Post(`post-${crypto.randomUUID()}`, postText.value, "Just now", audienceValue)
+        new Post(`post-${crypto.randomUUID()}`, postText.value, now, audienceValue)
     );
 
     savePosts();
-
     renderPost();
 
     postDialog?.close();
     if (postText) postText.value = "";
+
 });
+
+console.log(new Date().toISOString());
