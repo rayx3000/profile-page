@@ -12,6 +12,10 @@ main{
     justify-content: flex-end;
     flex-direction: column;
     padding: 20px;
+    background-image: url('../assets/cover-photo.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
 .profile{
@@ -111,6 +115,10 @@ main{
 
 /*PROFILE LEFT*/
 
+.bold{
+    font-weight: bold;
+}
+
 .profile-left > div{
     background: #fbb03f;
     background: radial-gradient(circle, rgba(251, 176, 63, 1) 0%, rgba(252, 125, 70, 1) 100%);
@@ -130,6 +138,15 @@ main{
     display: flex;
     flex-direction: column;
     align-items:center;
+    cursor: pointer;
+}
+
+.profile-status:hover{
+    color: #333
+}
+
+.profile-status:active{
+    color: #555;
 }
 
 .profile-personal-details{
