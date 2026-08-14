@@ -98,6 +98,81 @@ export default class Post{
             taskElement.remove();
         });
 
+        const editBtn = taskElement.querySelector('.edit-post-btn');
+        editBtn.addEventListener("click", () => {
+            postOptions.classList.remove('show', 'active', 'visible');
+            this.openEditDialog(taskElement);
+        });
+
         return taskElement;
+    }
+
+    openEditDialog(taskElement) {
+        const existingDialog = document.getElementById(`dialog-${this.id}`);
+        if (existingDialog) {
+            existingDialog.remove();
+        }
+
+        const dialogHTML = `<dialog class="edit-dialog" id="dialog-${this.id}">
+                <form class="edit-post-form" method="dialog">
+                    <div class="edit-dialog-header">
+                        <h3>Edit Post</h3>
+                        <span class="material-symbols-outlined close-btn" style="cursor:pointer;">close</span>
+                    </div>
+                    <div class="edit-post-box">
+                        <div class="profile-audience">
+                            <div>
+                                <img src="assets/profile.png">
+                            </div>
+                            <div class="create-post-audience-tag">
+                                <h4>Sofia Trixie</h4>
+                                <div class="post-type-audience">
+                                    <select class="edit-audience-select">
+                                        <option value="public">🌏 Public</option>
+                                        <option value="friends">🫂 Friends</option>
+                                        <option value="custom">⚙️ Custom</option>
+                                        <option value="only-me">🔒 Only Me</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="textbox-container">
+                            <textarea class="edit-post-text" placeholder="What is in your mind?"></textarea>
+                        </div>
+                    </div>
+                    <button class="dialog-edit-btn" type="submit">Save Changes</button>
+                </form>
+            </dialog>`;
+
+        document.body.insertAdjacentHTML('beforeend', dialogHTML);
+
+        const dialog = document.getElementById(`dialog-${this.id}`);
+        const closeBtn = dialog.querySelector('.close-btn');
+        const form = dialog.querySelector('form');
+        const textarea = dialog.querySelector('.edit-post-text');
+        const select = dialog.querySelector('.edit-audience-select');
+
+        textarea.value = this.content;
+        select.value = this.audience;
+
+        closeBtn.addEventListener('click', () => dialog.close());
+
+        form.addEventListener('submit', () => {
+            this.content = textarea.value;
+            this.audience = select.value;
+
+            if (taskElement) {
+                const contentEl = taskElement.querySelector('.post-content');
+                const audienceEl = taskElement.querySelector('#audience');
+
+                if (contentEl) contentEl.textContent = this.content;
+                if (audienceEl) {
+                    audienceEl.innerHTML = `<span>${this.generateAudienceLogo()}</span><span>${this.toTitleCase(this.audience)}</span>`;
+                }
+            }
+        });
+
+        dialog.addEventListener('close', () => dialog.remove());
+        dialog.showModal();
     }
 }

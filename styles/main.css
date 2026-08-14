@@ -510,19 +510,19 @@ form{
     align-items: flex-start;
 }
 
-#close-dialog{
+#close-dialog , .close-btn{
     position: absolute;
     top: 8px;
     right: 12px;
     color: rgb(188, 0, 0);
 }
 
-#close-dialog:hover{
+#close-dialog:hover, .close-btn:hover{
     color: rgb(150, 31, 31);
     cursor: pointer;
 }
 
-#close-dialog:active{
+#close-dialog:active, .close-btn:active{
     opacity: 0.82;
     transform: scale(0.92);
 }
@@ -617,7 +617,7 @@ dialog textarea:focus{
     align-self: center;
 }
 
-.button-container button{
+.button-container button, .edit-dialog button{
     background: #f06b05; 
     border: none;
     padding: 10px 12.5px;
@@ -626,13 +626,39 @@ dialog textarea:focus{
     cursor: pointer;
 }
 
-.button-container button:hover{
+.button-container button:hover, .edit-dialog button:hover{
     background: #e3731e;
     transform: scale(1.02);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.button-container button:active{
+.button-container button:active, .edit-dialog button:active{
     background: #db8340;
     transform: scale(0.975);
+}
+
+.edit-post-form{
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-dialog button{
+    align-self: center;
+    margin-top: 8px;
+}
+
+.edit-dialog-header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.edit-dialog .edit-post-box{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
 }
