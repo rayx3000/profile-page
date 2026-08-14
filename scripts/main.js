@@ -13,6 +13,12 @@ const postButton = document.getElementById("post");
 const audience = document.getElementById("audience");
 const postText = document.getElementById("post-text");
 
+const imageHighlights = document.querySelectorAll('.img-highlights');
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const closeMediaBtn = document.getElementById('close-media-btn');
+
+
 document.addEventListener("DOMContentLoaded", () => {
     toggleVisibilityOnClick(moreButton, moreOptions);
 });
@@ -58,4 +64,21 @@ postButton?.addEventListener("click", (e) => {
 
 });
 
-console.log(new Date().toISOString());
+imageHighlights.forEach(item => {
+    item.addEventListener('click', () => {
+
+        lightbox.style.display = 'flex';
+        
+        const fullSizeSrc = item.src.replace('-thumbnail', '');
+        lightboxImage.src = fullSizeSrc;
+    });
+});
+
+closeMediaBtn.addEventListener('click', (e) => {
+    lightbox.style.display = 'none';
+});
+
+
+lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
